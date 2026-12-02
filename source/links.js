@@ -68,6 +68,14 @@
     });
   };
 
+  const frame = document.querySelector(".inner-frame");
+  const resizeTitle = () => {
+    const unit = Math.max(1, Math.min(9, Math.floor(frame.clientWidth / 69)));
+    frame.style.setProperty("--title-unit", `${unit}px`);
+  };
+
+  resizeTitle();
+  window.addEventListener("resize", resizeTitle);
   bindPressFeedback();
 
   fetch(linksPath, { cache: "no-store" })

@@ -188,6 +188,7 @@ h6 {
   text-overflow: ellipsis;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
+  cursor: pointer;
 }
 
 .link-button:focus {

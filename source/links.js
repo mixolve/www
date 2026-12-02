@@ -74,6 +74,24 @@
     frame.style.setProperty("--title-unit", `${unit}px`);
   };
 
+  const emailButton = document.getElementById("copy-email");
+  const emailLabel = emailButton.querySelector(".link-button-label");
+  let emailFeedbackTimer;
+
+  emailButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("mixolve@gmail.com");
+      emailLabel.textContent = "COPIED";
+    } catch (error) {
+      emailLabel.textContent = "ERROR";
+      console.error("Could not copy email address", error);
+    }
+    window.clearTimeout(emailFeedbackTimer);
+    emailFeedbackTimer = window.setTimeout(() => {
+      emailLabel.textContent = "EMAIL";
+    }, 1000);
+  });
+
   resizeTitle();
   window.addEventListener("resize", resizeTitle);
   bindPressFeedback();
